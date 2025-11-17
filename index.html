@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singleton Design Pattern Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f5f5f5;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Singleton Design Pattern Demo</h1>
+
+    <div class="container">
+        <button onclick="createInstance()">Create Singleton Instance</button>
+        <p id="output"></p>
+    </div>
+
+    <script>
+        // Singleton Pattern Implementation
+        class Singleton {
+            constructor() {
+                if (Singleton.instance) {
+                    return Singleton.instance;
+                }
+                this.timestamp = new Date().toLocaleTimeString();
+                Singleton.instance = this;
+            }
+        }
+
+        function createInstance() {
+            const singleton = new Singleton();
+            document.getElementById("output").innerHTML =
+                "Singleton Instance Created At: <b>" + singleton.timestamp + "</b>";
+        }
+    </script>
+
+</body>
+</html>
